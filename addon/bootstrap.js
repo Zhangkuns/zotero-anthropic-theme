@@ -87,12 +87,13 @@ async function ensureReaderThemes() {
       if (changed) {
         await Zotero.SyncedSettings.set(libID, "readerCustomThemes", list);
       }
+      applyDefaultReaderThemes();
       return;
     }
     if (Zotero.Prefs) {
       let list = [];
       try {
-        const raw = Zotero.Prefs.get("reader.customThemes", true);
+        const raw = Zotero.Prefs.get("reader.customThemes");
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) list = parsed;
@@ -108,8 +109,9 @@ async function ensureReaderThemes() {
         }
       }
       if (changed) {
-        Zotero.Prefs.set("reader.customThemes", JSON.stringify(list), true);
+        Zotero.Prefs.set("reader.customThemes", JSON.stringify(list));
       }
+      applyDefaultReaderThemes();
     }
   } catch (err) {
     if (typeof Zotero !== "undefined" && Zotero.logError) {
@@ -118,9 +120,32 @@ async function ensureReaderThemes() {
   }
 }
 
+function applyDefaultReaderThemes() {
+  if (!Zotero.Prefs) return;
+  const currentLight = Zotero.Prefs.get("reader.lightTheme");
+  if (!currentLight) {
+    Zotero.Prefs.set("reader.lightTheme", "anthropic-ivory");
+  }
+  const currentDark = Zotero.Prefs.get("reader.darkTheme");
+  if (!currentDark) {
+    Zotero.Prefs.set("reader.darkTheme", "anthropic-slate");
+  }
+}
+
+function clearDefaultReaderThemes() {
+  if (!Zotero.Prefs) return;
+  if (Zotero.Prefs.get("reader.lightTheme") === "anthropic-ivory") {
+    Zotero.Prefs.clear("reader.lightTheme");
+  }
+  if (Zotero.Prefs.get("reader.darkTheme") === "anthropic-slate") {
+    Zotero.Prefs.clear("reader.darkTheme");
+  }
+}
+
 async function removeReaderThemes() {
   try {
     if (typeof Zotero === "undefined") return;
+    clearDefaultReaderThemes();
     const ids = new Set(READER_PRESETS.map((p) => p.id));
     if (
       Zotero.SyncedSettings &&
@@ -142,7 +167,7 @@ async function removeReaderThemes() {
       return;
     }
     if (Zotero.Prefs) {
-      const raw = Zotero.Prefs.get("reader.customThemes", true);
+      const raw = Zotero.Prefs.get("reader.customThemes");
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
@@ -151,7 +176,6 @@ async function removeReaderThemes() {
             Zotero.Prefs.set(
               "reader.customThemes",
               JSON.stringify(filtered),
-              true,
             );
           }
         }

@@ -66,8 +66,8 @@ await writeFile(
   notes,
   `Anthropic Theme for Zotero ${pkg.version}\n\n` +
     "- Applies exact official Anthropic Ivory (light) and Slate (dark) color tokens across Zotero 7/8/10+.\n" +
-    "- Registers Anthropic Ivory (#faf9f5 / #141413) and Anthropic Slate (#141413 / #e8e6dc) presets in Zotero Reader.\n" +
-    "- Includes SHA-512 verified automatic updates via GitHub Releases.\n",
+    "- Automatically activates Anthropic Ivory (#faf9f5 / #141413) for light mode and Anthropic Slate (#141413 / #e8e6dc) for dark mode in Zotero Reader when no custom reader theme is selected.\n" +
+    "- Cleanly restores default reader theme settings when disabled or uninstalled.\n",
   "utf8",
 );
 
