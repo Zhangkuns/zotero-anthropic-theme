@@ -1,0 +1,199 @@
+/*
+ * Anthropic Theme for Zotero 7 / 8 / 10+
+ * Exact design tokens extracted from anthropic.com:
+ *   Light (Ivory):  #faf9f5, #f5f4ed, #e8e6dc, #dedcd1, #c2c0b6, #5e5d59, #30302e, #141413
+ *   Dark  (Slate):  #141413, #1f1e1d, #262624, #30302e, #3d3d3a, #87867f, #b0aea5, #e8e6dc, #faf9f5
+ *   Brand (Clay):   #d97757 (primary), #c6613f (interactive)
+ */
+
+@-moz-document url-prefix("chrome://zotero/"),
+               url-prefix("resource://zotero/reader/"),
+               url-prefix("about:") {
+  :root,
+  :root[data-color-scheme="light"],
+  :root:not([data-color-scheme]) {
+    --anthropic-gray-050: #faf9f5;
+    --anthropic-gray-100: #f5f4ed;
+    --anthropic-gray-200: #e8e6dc;
+    --anthropic-gray-250: #dedcd1;
+    --anthropic-gray-350: #c2c0b6;
+    --anthropic-gray-400: #b0aea5;
+    --anthropic-gray-500: #87867f;
+    --anthropic-gray-600: #5e5d59;
+    --anthropic-gray-700: #3d3d3a;
+    --anthropic-gray-750: #30302e;
+    --anthropic-gray-800: #262624;
+    --anthropic-gray-850: #1f1e1d;
+    --anthropic-gray-950: #141413;
+    --anthropic-clay-primary: #d97757;
+    --anthropic-clay-interactive: #c6613f;
+
+    /* Anthropic Light (Ivory) */
+    --color-background: var(--anthropic-gray-050) !important;
+    --color-background30: rgba(250, 249, 245, 0.30) !important;
+    --color-background50: rgba(250, 249, 245, 0.50) !important;
+    --color-background70: rgba(250, 249, 245, 0.70) !important;
+
+    --color-sidepane: var(--anthropic-gray-100) !important;
+    --color-toolbar: var(--anthropic-gray-100) !important;
+    --color-tabbar: var(--anthropic-gray-200) !important;
+    --color-button: var(--anthropic-gray-050) !important;
+    --color-control: var(--anthropic-gray-050) !important;
+    --color-menu: rgba(245, 244, 237, 0.95) !important;
+    --color-menu-opaque: var(--anthropic-gray-100) !important;
+
+    --color-panedivider: var(--anthropic-gray-250) !important;
+    --color-border: var(--anthropic-gray-350) !important;
+    --color-border50: var(--anthropic-gray-250) !important;
+
+    --color-quinary-on-background: var(--anthropic-gray-100) !important;
+    --color-quarternary-on-background: var(--anthropic-gray-200) !important;
+    --color-quinary-on-sidepane: var(--anthropic-gray-200) !important;
+    --color-quarternary-on-sidepane: var(--anthropic-gray-250) !important;
+    --color-stripe: rgba(20, 20, 19, 0.03) !important;
+    --color-stripe-on-background: var(--anthropic-gray-100) !important;
+
+    --color-scrollbar: var(--anthropic-gray-350) !important;
+    --color-scrollbar-hover: var(--anthropic-gray-500) !important;
+
+    --fill-primary: var(--anthropic-gray-950) !important;
+    --fill-secondary: var(--anthropic-gray-600) !important;
+    --fill-tertiary: var(--anthropic-gray-500) !important;
+    --fill-quarternary: rgba(20, 20, 19, 0.10) !important;
+    --fill-quinary: rgba(20, 20, 19, 0.05) !important;
+    --fill-senary: rgba(20, 20, 19, 0.025) !important;
+
+    --accent-blue: var(--anthropic-clay-primary) !important;
+    --accent-blue10: rgba(217, 119, 87, 0.14) !important;
+    --accent-blue30: rgba(217, 119, 87, 0.30) !important;
+    --accent-blue50: rgba(217, 119, 87, 0.50) !important;
+    --color-accent: var(--anthropic-clay-primary) !important;
+
+    --material-background: var(--color-background) !important;
+    --material-background50: var(--color-background50) !important;
+    --material-background70: var(--color-background70) !important;
+    --material-sidepane: var(--color-sidepane) !important;
+    --material-toolbar: var(--color-toolbar) !important;
+    --material-tabbar: var(--color-tabbar) !important;
+    --material-button: var(--color-button) !important;
+    --material-control: var(--color-control) !important;
+    --material-menu: var(--color-menu) !important;
+    --material-mix-quinary: var(--color-quinary-on-background) !important;
+    --material-mix-quarternary: var(--color-quarternary-on-background) !important;
+    --material-stripe: var(--color-stripe-on-background) !important;
+  }
+
+  :root[data-color-scheme="dark"] {
+    /* Anthropic Dark (.theme-slate) */
+    --color-background: var(--anthropic-gray-950) !important;
+    --color-background30: rgba(20, 20, 19, 0.30) !important;
+    --color-background50: rgba(20, 20, 19, 0.50) !important;
+    --color-background70: rgba(20, 20, 19, 0.70) !important;
+
+    --color-sidepane: var(--anthropic-gray-850) !important;
+    --color-toolbar: var(--anthropic-gray-850) !important;
+    --color-tabbar: var(--anthropic-gray-950) !important;
+    --color-button: var(--anthropic-gray-750) !important;
+    --color-control: var(--anthropic-gray-800) !important;
+    --color-menu: rgba(31, 30, 29, 0.95) !important;
+    --color-menu-opaque: var(--anthropic-gray-850) !important;
+
+    --color-panedivider: var(--anthropic-gray-700) !important;
+    --color-border: var(--anthropic-gray-700) !important;
+    --color-border50: var(--anthropic-gray-750) !important;
+
+    --color-quinary-on-background: var(--anthropic-gray-850) !important;
+    --color-quarternary-on-background: var(--anthropic-gray-750) !important;
+    --color-quinary-on-sidepane: var(--anthropic-gray-800) !important;
+    --color-quarternary-on-sidepane: var(--anthropic-gray-750) !important;
+    --color-stripe: rgba(250, 249, 245, 0.035) !important;
+    --color-stripe-on-background: var(--anthropic-gray-850) !important;
+
+    --color-scrollbar: var(--anthropic-gray-600) !important;
+    --color-scrollbar-hover: var(--anthropic-gray-500) !important;
+
+    --fill-primary: var(--anthropic-gray-200) !important;
+    --fill-secondary: var(--anthropic-gray-400) !important;
+    --fill-tertiary: var(--anthropic-gray-500) !important;
+    --fill-quarternary: rgba(250, 249, 245, 0.12) !important;
+    --fill-quinary: rgba(250, 249, 245, 0.06) !important;
+    --fill-senary: rgba(250, 249, 245, 0.03) !important;
+
+    --accent-blue: var(--anthropic-clay-primary) !important;
+    --accent-blue10: rgba(217, 119, 87, 0.22) !important;
+    --accent-blue30: rgba(217, 119, 87, 0.38) !important;
+    --accent-blue50: rgba(217, 119, 87, 0.56) !important;
+    --color-accent: var(--anthropic-clay-primary) !important;
+
+    --material-background: var(--color-background) !important;
+    --material-background50: var(--color-background50) !important;
+    --material-background70: var(--color-background70) !important;
+    --material-sidepane: var(--color-sidepane) !important;
+    --material-toolbar: var(--color-toolbar) !important;
+    --material-tabbar: var(--color-tabbar) !important;
+    --material-button: var(--color-button) !important;
+    --material-control: var(--color-control) !important;
+    --material-menu: var(--color-menu) !important;
+    --material-mix-quinary: var(--color-quinary-on-background) !important;
+    --material-mix-quarternary: var(--color-quarternary-on-background) !important;
+    --material-stripe: var(--color-stripe-on-background) !important;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-color-scheme="light"]) {
+      /* Anthropic Dark (.theme-slate) */
+      --color-background: var(--anthropic-gray-950) !important;
+      --color-background30: rgba(20, 20, 19, 0.30) !important;
+      --color-background50: rgba(20, 20, 19, 0.50) !important;
+      --color-background70: rgba(20, 20, 19, 0.70) !important;
+
+      --color-sidepane: var(--anthropic-gray-850) !important;
+      --color-toolbar: var(--anthropic-gray-850) !important;
+      --color-tabbar: var(--anthropic-gray-950) !important;
+      --color-button: var(--anthropic-gray-750) !important;
+      --color-control: var(--anthropic-gray-800) !important;
+      --color-menu: rgba(31, 30, 29, 0.95) !important;
+      --color-menu-opaque: var(--anthropic-gray-850) !important;
+
+      --color-panedivider: var(--anthropic-gray-700) !important;
+      --color-border: var(--anthropic-gray-700) !important;
+      --color-border50: var(--anthropic-gray-750) !important;
+
+      --color-quinary-on-background: var(--anthropic-gray-850) !important;
+      --color-quarternary-on-background: var(--anthropic-gray-750) !important;
+      --color-quinary-on-sidepane: var(--anthropic-gray-800) !important;
+      --color-quarternary-on-sidepane: var(--anthropic-gray-750) !important;
+      --color-stripe: rgba(250, 249, 245, 0.035) !important;
+      --color-stripe-on-background: var(--anthropic-gray-850) !important;
+
+      --color-scrollbar: var(--anthropic-gray-600) !important;
+      --color-scrollbar-hover: var(--anthropic-gray-500) !important;
+
+      --fill-primary: var(--anthropic-gray-200) !important;
+      --fill-secondary: var(--anthropic-gray-400) !important;
+      --fill-tertiary: var(--anthropic-gray-500) !important;
+      --fill-quarternary: rgba(250, 249, 245, 0.12) !important;
+      --fill-quinary: rgba(250, 249, 245, 0.06) !important;
+      --fill-senary: rgba(250, 249, 245, 0.03) !important;
+
+      --accent-blue: var(--anthropic-clay-primary) !important;
+      --accent-blue10: rgba(217, 119, 87, 0.22) !important;
+      --accent-blue30: rgba(217, 119, 87, 0.38) !important;
+      --accent-blue50: rgba(217, 119, 87, 0.56) !important;
+      --color-accent: var(--anthropic-clay-primary) !important;
+
+      --material-background: var(--color-background) !important;
+      --material-background50: var(--color-background50) !important;
+      --material-background70: var(--color-background70) !important;
+      --material-sidepane: var(--color-sidepane) !important;
+      --material-toolbar: var(--color-toolbar) !important;
+      --material-tabbar: var(--color-tabbar) !important;
+      --material-button: var(--color-button) !important;
+      --material-control: var(--color-control) !important;
+      --material-menu: var(--color-menu) !important;
+      --material-mix-quinary: var(--color-quinary-on-background) !important;
+      --material-mix-quarternary: var(--color-quarternary-on-background) !important;
+      --material-stripe: var(--color-stripe-on-background) !important;
+    }
+  }
+}

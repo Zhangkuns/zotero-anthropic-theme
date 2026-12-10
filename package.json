@@ -1,0 +1,32 @@
+{
+  "name": "zotero-anthropic-theme",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Official Anthropic Ivory (light) and Slate (dark) color theme for Zotero 7/8/10+, using exact Anthropic design tokens.",
+  "config": {
+    "addonName": "Anthropic Theme for Zotero",
+    "addonID": "zotero-anthropic-theme@zhangkuns.github.io",
+    "addonRef": "zoteroAnthropicTheme",
+    "repo": "Zhangkuns/zotero-anthropic-theme",
+    "xpiName": "zotero-anthropic-theme.xpi"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zhangkuns/zotero-anthropic-theme.git"
+  },
+  "homepage": "https://github.com/Zhangkuns/zotero-anthropic-theme#readme",
+  "bugs": {
+    "url": "https://github.com/Zhangkuns/zotero-anthropic-theme/issues"
+  },
+  "author": "Zhangkuns",
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node test/verify.mjs",
+    "publish:update": "node tools/publish-update.mjs",
+    "release": "node tools/publish-update.mjs --publish"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

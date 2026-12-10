@@ -1,0 +1,30 @@
+name: Publish plugin update
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'Zhangkuns/zotero-anthropic-theme'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build XPI
+        run: npm run build
+      - name: Verify build
+        run: npm test
+      - name: Publish immutable version and update channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run release
