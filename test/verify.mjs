@@ -50,6 +50,16 @@ for (const token of [
 ]) {
   assert.ok(css.includes(token), `Missing official Anthropic token ${token}`);
 }
+assert.ok(
+  css.includes('@-moz-document url("about:srcdoc")') &&
+    css.includes("background-color: var(--background-color);"),
+  "Missing about:srcdoc snapshot canvas background fallback in theme.css",
+);
+assert.ok(
+  css.includes('@-moz-document url-prefix("resource://zotero/reader/")') &&
+    css.includes("#split-view"),
+  "Missing reader #split-view background fallback in theme.css",
+);
 
 // 4. Verify XPI archive contents
 const xpi = resolve(root, "dist", pkg.config.xpiName);

@@ -120,6 +120,14 @@ async function ensureReaderThemes() {
   }
 }
 
+function hasUserPref(fullPrefName) {
+  try {
+    return getServices().prefs.prefHasUserValue(fullPrefName);
+  } catch (_err) {
+    return false;
+  }
+}
+
 function applyDefaultReaderThemes() {
   if (!Zotero.Prefs) return;
   const currentLight = Zotero.Prefs.get("reader.lightTheme");
@@ -127,7 +135,11 @@ function applyDefaultReaderThemes() {
     Zotero.Prefs.set("reader.lightTheme", "anthropic-ivory");
   }
   const currentDark = Zotero.Prefs.get("reader.darkTheme");
-  if (!currentDark) {
+  if (
+    !currentDark ||
+    (currentDark === "dark" &&
+      !hasUserPref("extensions.zotero.reader.darkTheme"))
+  ) {
     Zotero.Prefs.set("reader.darkTheme", "anthropic-slate");
   }
 }

@@ -197,3 +197,29 @@
     }
   }
 }
+
+/*
+ * Zotero Reader HTML SnapshotView runs DarkReader inside an <iframe srcdoc>
+ * (about:srcdoc). Because DarkReader skips setting html/body background-color
+ * when isIFrame is true and clears its fallback sheet after load, lightweight
+ * HTML snapshots without an explicit background-color stay transparent and
+ * bleed through <browser transparent="true"> onto the OS window surface
+ * (noticeable on macOS dark mode / translucent glass).
+ *
+ * Paint the exact reader theme variables injected by Zotero DOMView on :root
+ * without !important so pages with their own author backgrounds still let
+ * DarkReader transform them normally.
+ */
+@-moz-document url("about:srcdoc") {
+  :root[data-color-scheme][style*="--background-color"] {
+    background-color: var(--background-color);
+    color: var(--text-color);
+  }
+}
+
+@-moz-document url-prefix("resource://zotero/reader/") {
+  #split-view,
+  .split-view {
+    background-color: var(--color-background);
+  }
+}

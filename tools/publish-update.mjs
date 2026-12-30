@@ -65,9 +65,9 @@ const notes = resolve(root, "dist/release-notes.md");
 await writeFile(
   notes,
   `Anthropic Theme for Zotero ${pkg.version}\n\n` +
-    "- Applies exact official Anthropic Ivory (light) and Slate (dark) color tokens across Zotero 7/8/10+.\n" +
-    "- Automatically activates Anthropic Ivory (#faf9f5 / #141413) for light mode and Anthropic Slate (#141413 / #e8e6dc) for dark mode in Zotero Reader when no custom reader theme is selected.\n" +
-    "- Cleanly restores default reader theme settings when disabled or uninstalled.\n",
+    "- Fixes transparent background bleed-through on lightweight HTML snapshots in Zotero Reader (especially on macOS dark mode) by painting Zotero's injected `--background-color` / `--text-color` canvas on `about:srcdoc` and `#split-view`.\n" +
+    "- Fixes automatic Anthropic Slate activation when Zotero's default `reader.darkTheme` is set to `\"dark\"`.\n" +
+    "- Continues to apply exact official Anthropic Ivory (`#faf9f5` / `#141413`) and Slate (`#141413` / `#e8e6dc`) design tokens across Zotero 7/8/10+.\n",
   "utf8",
 );
 
